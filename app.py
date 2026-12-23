@@ -1,3 +1,5 @@
+import base64
+from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -87,6 +89,23 @@ st.markdown(
         box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 0 25px rgba(212, 175, 55, 0.18);
         animation: fadeIn 0.7s ease-in-out;
         margin-bottom: 15px;
+    }
+
+    /* Full-Image Showcase Frame (Step 3) */
+    .image-showcase {
+        width: 100%;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 2.5px solid #d4af37;
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+        animation: fadeIn 0.7s ease-in-out;
+        margin-bottom: 18px;
+    }
+
+    .image-showcase img {
+        display: block;
+        width: 100%;
+        height: auto;
     }
 
     /* Special Thanks Card - Matching Champagne Gold Inner Background */
@@ -198,7 +217,8 @@ st.markdown(
 )
 
 Name = "Areeba"
-TOTAL_STEPS = 4
+TOTAL_STEPS = 5
+IMAGE_PATH = Path(__file__).parent / "image.png"
 
 # Initialize Session State
 if "step" not in st.session_state:
@@ -206,7 +226,7 @@ if "step" not in st.session_state:
 if "candle_blown" not in st.session_state:
     st.session_state.candle_blown = False
 
-# Top Progress Indicator (Out of 4 steps)
+# Top Progress Indicator (Out of 5 steps)
 st.progress(st.session_state.step / TOTAL_STEPS)
 
 # ==========================================
@@ -224,7 +244,7 @@ if st.session_state.step == 1:
                 Today isn't just an ordinary day—the world became a little brighter on this exact date.<br>
                 I made a small digital surprise just to put a smile on your face. 😊
             </p>
-            <p style="color: #8a5a00; font-weight: 600; font-size: 0.92rem;">Are you ready to unlock your birthday surprise? 🎁</p>
+            <p style="color: #8a5a00; font-weight: 600; font-size: 0.92rem;">Are you ready to unlock your birthday surprise? 🔑</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -242,10 +262,10 @@ elif st.session_state.step == 2:
     st.markdown(
         """
         <div class="glass-card" style="padding: 25px 20px; margin-bottom: 10px;">
-            <span class="step-badge">MINI GAME 🎮</span>
+            <span class="step-badge">🎮 MINI GAME 💖</span>
             <div class="script-heading" style="font-size: 2.8rem;">Catch 5 Flying Hearts 💕</div>
             <p class="body-text" style="margin-bottom: 0;">
-                Click on all <b>5 flying hearts</b> moving inside the box below to unlock your birthday wish!
+                Click on all <b>5 flying hearts</b> moving inside the box below to unlock your birthday wish! ✨
             </p>
         </div>
         """,
@@ -339,8 +359,8 @@ elif st.session_state.step == 2:
         <div id="game-arena">
             <div id="score-board">Caught: <span id="count">0</span> / 5 💖</div>
             <div id="win-banner">
-                <h2>🎉 Amazing! You Caught All 5 Hearts! 💖</h2>
-                <p>Click the <b>"Next Step: Special Thanks ✨"</b> button below to continue!</p>
+                <h2>🎉 Amazing! You Caught All 5 Hearts! 💕</h2>
+                <p>Click the <b>"Next Step ✨"</b> button below to continue!</p>
             </div>
         </div>
 
@@ -350,7 +370,7 @@ elif st.session_state.step == 2:
             const winBanner = document.getElementById('win-banner');
             let caught = 0;
             const totalHearts = 5;
-            const heartIcons = ['❤️', '💖', '💗', '💓', '💝'];
+            const heartIcons = ['❤️', '💖', '💕', '💗', '💓'];
             const hearts = [];
 
             for (let i = 0; i < totalHearts; i++) {
@@ -419,24 +439,47 @@ elif st.session_state.step == 2:
 
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:
-        if st.button("Next Step: Special Thanks ✨", use_container_width=True):
+        if st.button("Next Step ✨", use_container_width=True):
             st.session_state.step = 3
             st.rerun()
 
 # ==========================================
-# STEP 3: SPECIAL THANKS
+# STEP 3: BIRTHDAY ILLUSTRATION PAGE (IMAGE ONLY)
 # ==========================================
 elif st.session_state.step == 3:
+    if IMAGE_PATH.exists():
+        img_b64 = base64.b64encode(IMAGE_PATH.read_bytes()).decode("utf-8")
+        st.markdown(
+            f"""
+            <div class="image-showcase">
+                <img src="data:image/png;base64,{img_b64}" alt="Happy 17th Birthday My Love" />
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    else:
+        st.warning("Image file `image.png` app ke folder mein nahi mili.")
+
+    col1, col2, col3 = st.columns([1, 2, 1])
+    with col2:
+        if st.button("Next Step: Special Thanks 💌", use_container_width=True):
+            st.session_state.step = 4
+            st.rerun()
+
+# ==========================================
+# STEP 4: SPECIAL THANKS
+# ==========================================
+elif st.session_state.step == 4:
     st.markdown(
         """
         <div class="shaded-thanks-card">
-            <span class="step-badge">SPECIAL THANKS 💖</span>
+            <span class="step-badge">💌 SPECIAL THANKS 🌸</span>
             <div class="shaded-heading">Special Thanks ✨</div>
             <p class="shaded-body-text">
-                Happy birthday to the girl who makes my whole world feel softer and brighter. 🌸
+                Happy birthday to the girl who makes my whole world feel softer and brighter. ✨
             </p>
             <p class="shaded-body-text">
-                Every laugh we share, every late talk, and every quiet moment with you is my favorite memory. 💕
+                Every laugh we share, every late talk, and every quiet moment with you is my favorite memory. 🥰
             </p>
             <p class="shaded-body-text">
                 I’m so proud of the girl you are and endlessly grateful to walk beside you. ✨
@@ -445,7 +488,7 @@ elif st.session_state.step == 3:
                 May this year give you back all the love, warmth, and patience you give everyone else. 🌷
             </p>
             <p class="shaded-body-text" style="margin-bottom: 0;">
-                Today is all about you—and I can’t wait to keep loving you. ❤️
+                Today is all about you—and I can’t wait to keep loving you. 💖
             </p>
         </div>
         """,
@@ -454,22 +497,22 @@ elif st.session_state.step == 3:
 
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:
-        if st.button("Read Final Keepsake Card 💌", use_container_width=True):
-            st.session_state.step = 4
+        if st.button("Read Final Keepsake Card 📜", use_container_width=True):
+            st.session_state.step = 5
             st.rerun()
 
 # ==========================================
-# STEP 4: ANTIQUE KEEPSAKE CARD & PRAYER
+# STEP 5: ANTIQUE KEEPSAKE CARD & PRAYER
 # ==========================================
-elif st.session_state.step == 4:
+elif st.session_state.step == 5:
     st.markdown(
         """
         <div class="antique-card">
-            <p style="letter-spacing: 3px; font-size: 0.85rem; font-weight: 700; color: #102542;">KEEPSAKE BIRTHDAY CARD 💌</p>
+            <p style="letter-spacing: 3px; font-size: 0.85rem; font-weight: 700; color: #102542;">📜 KEEPSAKE BIRTHDAY CARD 💌</p>
             <h1 style="font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: #102542; margin: 5px 0;">Happy 17th Birthday </h1>
             <p style="font-size: 0.95rem; font-weight: 600; color: #1f3652; letter-spacing: 1px; margin: 0 0 4px 0;">From 29/12/2009 -To-  29/12/2026</p>
-            <p style="font-size: 0.95rem; font-weight: 500; color: #1f3652; margin: 0 0 12px 0;">A Beautiful Journey of Life</p>
-            <p style="font-style: italic; color: #8a5a00; font-weight: 600; margin-bottom: 20px;">~ With love, just for you ~ 💖</p>
+            <p style="font-size: 0.95rem; font-weight: 500; color: #1f3652; margin: 0 0 12px 0;">A Beautiful Journey of Life ✨</p>
+            <p style="font-style: italic; color: #8a5a00; font-weight: 600; margin-bottom: 20px;">~ With love, just for you ~ 💕</p>
             <hr style="border: 0; height: 1.5px; background: #d4af37; margin: 20px auto; width: 70%;">
             <p style="font-size: 1.05rem; line-height: 1.8; max-width: 550px; margin: 0 auto;">
                 "May Allah bless your life with endless happiness, good health, peace, and success. 
